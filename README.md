@@ -1,25 +1,25 @@
 # steam-market-analysis
 
-## Module 1: Genre saturation vs. revenue decay
 Question: does genre saturation predict revenue decay for games on Steam?
 
-Hypothesis: TBD once initial data is pulled.
+Data sources: SteamSpy (owner estimates, ccu, price) + Steam Store API (genres/categories).
 
-Data source: TBD — deciding between Steam Web API, SteamSpy, and store/market page scraping.
+Decay proxy: SteamSpy no longer exposes real playtime data (`average_forever`/
+`average_2weeks` are zeroed for every app), so decay is a percentile-rank
+normalization of `ccu / owners_mid` — how active a game is relative to the
+rest of the dataset, not literal decay over time.
 
-## Module 2: Mood-based game recommender
-Given a mood/desire input, recommend 3 games.
-
-Approach: TBD — likely matches mood text against game tags/descriptions
-(shares the same underlying Steam metadata pulled for Module 1).
+First pass (1 SteamSpy page, ~1000 top apps by owners): correlation between
+genre saturation and mean decay = 0.438. Not yet validated on more than one
+page.
 
 ## Setup
 ```
 pip install -r requirements.txt
-cp .env.example .env  # fill in any API keys
 ```
 
 ## Structure
-- `src/` — fetch and analysis code
+- `src/fetch_data.py` — pulls SteamSpy + Store API data into `data/raw/`
+- `src/analyze.py` — genre saturation vs. decay analysis
 - `notebooks/` — exploratory analysis
 - `data/raw/`, `data/interim/` — gitignored, populated locally
